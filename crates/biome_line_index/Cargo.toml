@@ -13,13 +13,13 @@ publish              = true
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
-[dependencies]
-biome_text_size = { workspace = true }
-rustc-hash      = { workspace = true }
-
 [[bench]]
 harness = false
 name    = "line_index"
+
+[dependencies]
+biome_text_size = { workspace = true }
+rustc-hash      = { workspace = true }
 
 [dev-dependencies]
 criterion = { package = "codspeed-criterion-compat", version = "=3.0.5" }
