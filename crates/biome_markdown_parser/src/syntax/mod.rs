@@ -51,7 +51,8 @@ use html_block::{at_html_block, at_html_block_interrupt, parse_html_block};
 use inline::EmphasisContext;
 use link_block::{at_link_block, parse_link_block};
 use list::{
-    at_bullet_list_item, at_order_list_item, marker_followed_by_whitespace_or_eol,
+    at_bullet_list_item, at_bullet_list_item_with_base_indent, at_order_list_item,
+    at_order_list_item_with_base_indent, marker_followed_by_whitespace_or_eol,
     parse_bullet_list_item, parse_order_list_item, textual_starts_with_ordered_marker,
 };
 use quote::{
@@ -1632,10 +1633,25 @@ pub(crate) fn at_block_interrupt(p: &mut MarkdownParser) -> bool {
     if p.line_start_leading_indent() >= INDENT_CODE_BLOCK_SPACES {
         // Inside list items, allow list markers at the current indent to
         // interrupt paragraphs (nested lists).
-        if (p.state().list_nesting_depth > 0 || p.state().list_item_required_indent > 0)
-            && (at_bullet_list_item(p) || at_order_list_item(p))
-        {
-            return true;
+        if p.state().list_nesting_depth > 0 || p.state().list_item_required_indent > 0 {
+            if at_bullet_list_item(p) || at_order_list_item(p) {
+                return true;
+            }
+
+            // Sibling list item at the parent marker's indent column.
+            // When the indent is produced by tabs (each tab counting as 4
+            // columns per CommonMark §2.2), a sibling marker can land at
+            // an indent >= 4 even though it is still at the same marker
+            // column as the enclosing item. Without this check, the
+            // sibling line is glued onto the previous paragraph.
+            let marker_indent = p.state().list_item_marker_indent;
+            if marker_indent > 0
+                && marker_indent < p.state().list_item_required_indent
+                && (at_bullet_list_item_with_base_indent(p, marker_indent)
+                    || at_order_list_item_with_base_indent(p, marker_indent))
+            {
+                return true;
+            }
         }
         return false;
     }

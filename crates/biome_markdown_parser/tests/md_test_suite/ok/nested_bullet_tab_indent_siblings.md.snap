@@ -1,0 +1,237 @@
+---
+source: crates/biome_markdown_parser/tests/spec_test.rs
+expression: snapshot
+---
+
+## Input
+
+```
+- Top level list item 2
+	- Nested List item 1
+	- Nested List item 2
+		- Sub-Nested List item
+
+```
+
+
+## AST
+
+```
+MdDocument {
+    bom_token: missing (optional),
+    value: MdBlockList [
+        MdBulletListItem {
+            md_bullet_list: MdBulletList [
+                MdBullet {
+                    prefix: MdListMarkerPrefix {
+                        pre_marker_indent: MdIndentTokenList [],
+                        marker: MINUS@0..1 "-" [] [],
+                        post_marker_space_token: MD_LIST_POST_MARKER_SPACE@1..2 " " [] [],
+                        content_indent: MdIndentTokenList [],
+                    },
+                    content: MdBlockList [
+                        MdParagraph {
+                            list: MdInlineItemList [
+                                MdTextual {
+                                    value_token: MD_TEXTUAL_LITERAL@2..23 "Top level list item 2" [] [],
+                                },
+                                MdTextual {
+                                    value_token: MD_TEXTUAL_LITERAL@23..24 "\n" [] [],
+                                },
+                            ],
+                            hard_line: missing (optional),
+                        },
+                        MdContinuationIndent {
+                            indent: MdIndentTokenList [
+                                MdIndentToken {
+                                    md_indent_char_token: MD_INDENT_CHAR@24..25 "\t" [] [],
+                                },
+                            ],
+                        },
+                        MdBulletListItem {
+                            md_bullet_list: MdBulletList [
+                                MdBullet {
+                                    prefix: MdListMarkerPrefix {
+                                        pre_marker_indent: MdIndentTokenList [],
+                                        marker: MINUS@25..26 "-" [] [],
+                                        post_marker_space_token: MD_LIST_POST_MARKER_SPACE@26..27 " " [] [],
+                                        content_indent: MdIndentTokenList [],
+                                    },
+                                    content: MdBlockList [
+                                        MdParagraph {
+                                            list: MdInlineItemList [
+                                                MdTextual {
+                                                    value_token: MD_TEXTUAL_LITERAL@27..45 "Nested List item 1" [] [],
+                                                },
+                                                MdTextual {
+                                                    value_token: MD_TEXTUAL_LITERAL@45..46 "\n" [] [],
+                                                },
+                                            ],
+                                            hard_line: missing (optional),
+                                        },
+                                    ],
+                                },
+                                MdBullet {
+                                    prefix: MdListMarkerPrefix {
+                                        pre_marker_indent: MdIndentTokenList [
+                                            MdIndentToken {
+                                                md_indent_char_token: MD_INDENT_CHAR@46..47 "\t" [] [],
+                                            },
+                                        ],
+                                        marker: MINUS@47..48 "-" [] [],
+                                        post_marker_space_token: MD_LIST_POST_MARKER_SPACE@48..49 " " [] [],
+                                        content_indent: MdIndentTokenList [],
+                                    },
+                                    content: MdBlockList [
+                                        MdParagraph {
+                                            list: MdInlineItemList [
+                                                MdTextual {
+                                                    value_token: MD_TEXTUAL_LITERAL@49..67 "Nested List item 2" [] [],
+                                                },
+                                                MdTextual {
+                                                    value_token: MD_TEXTUAL_LITERAL@67..68 "\n" [] [],
+                                                },
+                                            ],
+                                            hard_line: missing (optional),
+                                        },
+                                        MdContinuationIndent {
+                                            indent: MdIndentTokenList [
+                                                MdIndentToken {
+                                                    md_indent_char_token: MD_INDENT_CHAR@68..69 "\t" [] [],
+                                                },
+                                                MdIndentToken {
+                                                    md_indent_char_token: MD_INDENT_CHAR@69..70 "\t" [] [],
+                                                },
+                                            ],
+                                        },
+                                        MdBulletListItem {
+                                            md_bullet_list: MdBulletList [
+                                                MdBullet {
+                                                    prefix: MdListMarkerPrefix {
+                                                        pre_marker_indent: MdIndentTokenList [],
+                                                        marker: MINUS@70..71 "-" [] [],
+                                                        post_marker_space_token: MD_LIST_POST_MARKER_SPACE@71..72 " " [] [],
+                                                        content_indent: MdIndentTokenList [],
+                                                    },
+                                                    content: MdBlockList [
+                                                        MdParagraph {
+                                                            list: MdInlineItemList [
+                                                                MdTextual {
+                                                                    value_token: MD_TEXTUAL_LITERAL@72..75 "Sub" [] [],
+                                                                },
+                                                                MdTextual {
+                                                                    value_token: MD_TEXTUAL_LITERAL@75..76 "-" [] [],
+                                                                },
+                                                                MdTextual {
+                                                                    value_token: MD_TEXTUAL_LITERAL@76..92 "Nested List item" [] [],
+                                                                },
+                                                                MdTextual {
+                                                                    value_token: MD_TEXTUAL_LITERAL@92..93 "\n" [] [],
+                                                                },
+                                                            ],
+                                                            hard_line: missing (optional),
+                                                        },
+                                                    ],
+                                                },
+                                            ],
+                                        },
+                                    ],
+                                },
+                            ],
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    eof_token: EOF@93..93 "" [] [],
+}
+```
+
+## CST
+
+```
+0: MD_DOCUMENT@0..93
+  0: (empty)
+  1: MD_BLOCK_LIST@0..93
+    0: MD_BULLET_LIST_ITEM@0..93
+      0: MD_BULLET_LIST@0..93
+        0: MD_BULLET@0..93
+          0: MD_LIST_MARKER_PREFIX@0..2
+            0: MD_INDENT_TOKEN_LIST@0..0
+            1: MINUS@0..1 "-" [] []
+            2: MD_LIST_POST_MARKER_SPACE@1..2 " " [] []
+            3: MD_INDENT_TOKEN_LIST@2..2
+          1: MD_BLOCK_LIST@2..93
+            0: MD_PARAGRAPH@2..24
+              0: MD_INLINE_ITEM_LIST@2..24
+                0: MD_TEXTUAL@2..23
+                  0: MD_TEXTUAL_LITERAL@2..23 "Top level list item 2" [] []
+                1: MD_TEXTUAL@23..24
+                  0: MD_TEXTUAL_LITERAL@23..24 "\n" [] []
+              1: (empty)
+            1: MD_CONTINUATION_INDENT@24..25
+              0: MD_INDENT_TOKEN_LIST@24..25
+                0: MD_INDENT_TOKEN@24..25
+                  0: MD_INDENT_CHAR@24..25 "\t" [] []
+            2: MD_BULLET_LIST_ITEM@25..93
+              0: MD_BULLET_LIST@25..93
+                0: MD_BULLET@25..46
+                  0: MD_LIST_MARKER_PREFIX@25..27
+                    0: MD_INDENT_TOKEN_LIST@25..25
+                    1: MINUS@25..26 "-" [] []
+                    2: MD_LIST_POST_MARKER_SPACE@26..27 " " [] []
+                    3: MD_INDENT_TOKEN_LIST@27..27
+                  1: MD_BLOCK_LIST@27..46
+                    0: MD_PARAGRAPH@27..46
+                      0: MD_INLINE_ITEM_LIST@27..46
+                        0: MD_TEXTUAL@27..45
+                          0: MD_TEXTUAL_LITERAL@27..45 "Nested List item 1" [] []
+                        1: MD_TEXTUAL@45..46
+                          0: MD_TEXTUAL_LITERAL@45..46 "\n" [] []
+                      1: (empty)
+                1: MD_BULLET@46..93
+                  0: MD_LIST_MARKER_PREFIX@46..49
+                    0: MD_INDENT_TOKEN_LIST@46..47
+                      0: MD_INDENT_TOKEN@46..47
+                        0: MD_INDENT_CHAR@46..47 "\t" [] []
+                    1: MINUS@47..48 "-" [] []
+                    2: MD_LIST_POST_MARKER_SPACE@48..49 " " [] []
+                    3: MD_INDENT_TOKEN_LIST@49..49
+                  1: MD_BLOCK_LIST@49..93
+                    0: MD_PARAGRAPH@49..68
+                      0: MD_INLINE_ITEM_LIST@49..68
+                        0: MD_TEXTUAL@49..67
+                          0: MD_TEXTUAL_LITERAL@49..67 "Nested List item 2" [] []
+                        1: MD_TEXTUAL@67..68
+                          0: MD_TEXTUAL_LITERAL@67..68 "\n" [] []
+                      1: (empty)
+                    1: MD_CONTINUATION_INDENT@68..70
+                      0: MD_INDENT_TOKEN_LIST@68..70
+                        0: MD_INDENT_TOKEN@68..69
+                          0: MD_INDENT_CHAR@68..69 "\t" [] []
+                        1: MD_INDENT_TOKEN@69..70
+                          0: MD_INDENT_CHAR@69..70 "\t" [] []
+                    2: MD_BULLET_LIST_ITEM@70..93
+                      0: MD_BULLET_LIST@70..93
+                        0: MD_BULLET@70..93
+                          0: MD_LIST_MARKER_PREFIX@70..72
+                            0: MD_INDENT_TOKEN_LIST@70..70
+                            1: MINUS@70..71 "-" [] []
+                            2: MD_LIST_POST_MARKER_SPACE@71..72 " " [] []
+                            3: MD_INDENT_TOKEN_LIST@72..72
+                          1: MD_BLOCK_LIST@72..93
+                            0: MD_PARAGRAPH@72..93
+                              0: MD_INLINE_ITEM_LIST@72..93
+                                0: MD_TEXTUAL@72..75
+                                  0: MD_TEXTUAL_LITERAL@72..75 "Sub" [] []
+                                1: MD_TEXTUAL@75..76
+                                  0: MD_TEXTUAL_LITERAL@75..76 "-" [] []
+                                2: MD_TEXTUAL@76..92
+                                  0: MD_TEXTUAL_LITERAL@76..92 "Nested List item" [] []
+                                3: MD_TEXTUAL@92..93
+                                  0: MD_TEXTUAL_LITERAL@92..93 "\n" [] []
+                              1: (empty)
+  2: EOF@93..93 "" [] []
+
+```

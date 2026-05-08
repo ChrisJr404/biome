@@ -265,7 +265,10 @@ fn is_thematic_break_pattern(p: &mut MarkdownParser) -> bool {
     count >= MIN_THEMATIC_BREAK_RUN
 }
 
-fn at_bullet_list_item_with_base_indent(p: &mut MarkdownParser, base_indent: usize) -> bool {
+pub(crate) fn at_bullet_list_item_with_base_indent(
+    p: &mut MarkdownParser,
+    base_indent: usize,
+) -> bool {
     p.lookahead(|p| {
         if !list_item_within_indent(p, base_indent) {
             return false;
@@ -917,7 +920,10 @@ pub(crate) fn at_order_list_item(p: &mut MarkdownParser) -> bool {
     at_order_list_item_with_base_indent(p, list_marker_base_indent(p))
 }
 
-fn at_order_list_item_with_base_indent(p: &mut MarkdownParser, base_indent: usize) -> bool {
+pub(crate) fn at_order_list_item_with_base_indent(
+    p: &mut MarkdownParser,
+    base_indent: usize,
+) -> bool {
     p.lookahead(|p| {
         if !list_item_within_indent(p, base_indent) {
             return false;

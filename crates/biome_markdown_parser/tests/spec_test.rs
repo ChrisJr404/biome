@@ -288,6 +288,12 @@ pub fn quick_test() {
         "- foo\n  - bar\n",
         "<ul>\n<li>foo\n<ul>\n<li>bar</li>\n</ul>\n</li>\n</ul>\n",
     );
+    // #10295: tab-indented sibling nested list item
+    test_example(
+        10295,
+        "- Top level list item 2\n\t- Nested List item 1\n\t- Nested List item 2\n\t\t- Sub-Nested List item\n",
+        "<ul>\n<li>Top level list item 2\n<ul>\n<li>Nested List item 1</li>\n<li>Nested List item 2\n<ul>\n<li>Sub-Nested List item</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n",
+    );
     // Setext underline with optional indent inside a list item
     test_example(
         9994,
